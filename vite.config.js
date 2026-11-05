@@ -8,5 +8,10 @@ export default defineConfig({
     globals: true,
     environment: "jsdom",
     setupFiles: "./tests/setup.js",
+    css: {
+      modules: {
+        classNameStrategy: "stable",
+      },
+    },
   },
 });
