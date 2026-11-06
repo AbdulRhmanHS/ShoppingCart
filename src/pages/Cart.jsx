@@ -1,3 +1,3 @@
 export default function Cart() {
-  return <></>;
+  return <h1>Your cart is empty</h1>;
 }

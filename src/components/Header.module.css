@@ -1,0 +1,19 @@
+li {
+  list-style: none;
+}
+
+.headerStyle {
+  padding-inline: 32px;
+  background-color: #e6e6e6ff;
+}
+
+.navStyle {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.ulStyle {
+  display: flex;
+  gap: 32px;
+}

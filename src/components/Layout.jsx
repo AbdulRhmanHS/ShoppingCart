@@ -6,7 +6,9 @@ export default function Layout() {
   return (
     <>
       <Header />
-      <Outlet />
+      <main style={{ minHeight: "100dvh" }}>
+        <Outlet />
+      </main>
       <Footer />
     </>
   );
