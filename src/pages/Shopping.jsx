@@ -1,30 +1,46 @@
-import { useEffect, useState } from "react";
+import { useState, useEffect } from "react";
 import ProductCard from "../components/ProductCard";
+import styles from "./Shopping.module.css";
+import { useOutletContext } from "react-router";
 
 export default function Shopping() {
+  const { setCartItems } = useOutletContext();
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    (fetch("https://fakestoreapi.com/products")
+    fetch("https://fakestoreapi.com/products")
       .then((res) => res.json())
-      .then((json) => setProducts(json)),
-      []);
-  });
+      .then((json) => {
+        setProducts(json);
+        setLoading(false);
+      })
+      .catch((error) => {
+        setError(error);
+        setLoading(false);
+      });
+  }, []);
+
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>Network error was encounterd</p>;
+
+  function addToCart(product) {
+    setCartItems((prev) => [...prev, product]);
+  }
 
   return (
     <>
       <h1>Choose anything from our products</h1>
       <h2>Products</h2>
-      <div>
+      <div className={styles.itemGrid}>
         {products.map((product) => (
           <ProductCard
             key={product.id}
             imageURL={product.image}
             title={product.title}
-            description={product.description}
             price={product.price}
+            addToCart={() => addToCart(product)}
           />
         ))}
       </div>

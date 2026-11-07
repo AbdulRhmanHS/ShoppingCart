@@ -1,12 +1,12 @@
-export default function ProductCard({ imageURL, title, description, price }) {
+import styles from "./ProductCard.module.css";
+
+export default function ProductCard({ imageURL, title, price, addToCart }) {
   return (
-    imageURL && (
-      <div>
-        <img src={imageURL} alt={"palceholder text"} />
-        <h3>{title}</h3>
-        <p>{description}</p>
-        <span>{price}</span>
-      </div>
-    )
+    <div className={styles.card}>
+      <img src={imageURL} alt={"palceholder text"} />
+      <h3>{title}</h3>
+      <span>${price}</span>
+      <button onClick={addToCart}>Add to Cart</button>
+    </div>
   );
 }
