@@ -1,14 +1,14 @@
 import { useOutletContext } from "react-router";
-import ProductCard from "../components/ProductCard";
+import CartItem from "../components/CartItem";
 
 export default function Cart() {
   const { cartItems } = useOutletContext();
   if (cartItems.length === 0) return <h1>Your cart is empty</h1>;
 
   return (
-    <div>
+    <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
       {cartItems.map((item) => (
-        <ProductCard
+        <CartItem
           key={item.id}
           imageURL={item.image}
           title={item.title}
