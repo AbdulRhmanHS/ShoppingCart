@@ -4,7 +4,7 @@ import styles from "./Shopping.module.css";
 import { useOutletContext } from "react-router";
 
 export default function Shopping() {
-  const { setCartItems } = useOutletContext();
+  const { cartItems, setCartItems } = useOutletContext();
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -26,7 +26,13 @@ export default function Shopping() {
   if (error) return <p>Network error was encounterd</p>;
 
   function addToCart(product) {
-    setCartItems((prev) => [...prev, product]);
+    if (
+      cartItems.length > 0 &&
+      cartItems.some((item) => item.id === product.id)
+    ) {
+      return;
+    }
+    setCartItems((prev) => [...prev, { ...product, number: 1 }]);
   }
 
   return (

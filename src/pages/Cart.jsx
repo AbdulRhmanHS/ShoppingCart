@@ -8,12 +8,7 @@ export default function Cart() {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
       {cartItems.map((item) => (
-        <CartItem
-          key={item.id}
-          imageURL={item.image}
-          title={item.title}
-          price={item.price}
-        />
+        <CartItem key={item.id} item={item} />
       ))}
     </div>
   );
