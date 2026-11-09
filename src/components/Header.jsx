@@ -1,7 +1,7 @@
 import styles from "./Header.module.css";
 import { Link } from "react-router";
 
-export default function Header() {
+export default function Header({ cartItems }) {
   return (
     <header className={styles.headerStyle}>
       <nav className={styles.navStyle}>
@@ -13,7 +13,8 @@ export default function Header() {
             <Link to="/shop">Shop</Link>
           </li>
           <li>
-            <Link to="/cart">Cart</Link>
+            <Link to="/cart">Cart</Link>{" "}
+            {cartItems.length > 0 && cartItems.length}
           </li>
         </ul>
       </nav>

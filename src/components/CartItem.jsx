@@ -1,8 +1,8 @@
 import { useOutletContext } from "react-router";
 
 export default function CartItem({ item }) {
-  const { updateItemNumber } = useOutletContext();
-  const newPrice = item.price * item.number;
+  const { updateItemNumber, removeCartItem } = useOutletContext();
+  const newPrice = Math.round(item.price * item.number * 100) / 100;
 
   return (
     <div style={{ marginTop: "16px" }}>
@@ -32,6 +32,7 @@ export default function CartItem({ item }) {
           +
         </button>
       </div>
+      <button onClick={() => removeCartItem(item.id)}>Remove</button>
     </div>
   );
 }

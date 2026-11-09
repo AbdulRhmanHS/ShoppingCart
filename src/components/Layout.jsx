@@ -14,11 +14,24 @@ export default function Layout() {
     );
   };
 
+  const removeCartItem = (id) => {
+    setCartItems((prevItems) =>
+      prevItems.filter((prevItem) => prevItem.id !== id),
+    );
+  };
+
   return (
     <>
-      <Header />
+      <Header cartItems={cartItems} />
       <main style={{ minHeight: "100dvh" }}>
-        <Outlet context={{ cartItems, setCartItems, updateItemNumber }} />
+        <Outlet
+          context={{
+            cartItems,
+            setCartItems,
+            updateItemNumber,
+            removeCartItem,
+          }}
+        />
       </main>
       <Footer />
     </>
