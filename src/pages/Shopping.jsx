@@ -22,8 +22,8 @@ export default function Shopping() {
       });
   }, []);
 
-  if (loading) return <p>Loading...</p>;
-  if (error) return <p>Network error was encounterd</p>;
+  if (loading) return <p data-testid="loading">Loading...</p>;
+  if (error) return <p data-testid="error">Network error was encounterd</p>;
 
   function addToCart(product) {
     if (
