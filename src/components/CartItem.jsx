@@ -12,9 +12,11 @@ export default function CartItem({ item }) {
         style={{ maxHeight: "128px", width: "auto" }}
       />
       <h3>{item.title}</h3>
-      <p>${newPrice}</p>
+      <span>$</span>
+      <p data-testid="new-price">{newPrice}</p>
       <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
         <button
+          data-testid="decrement"
           onClick={() => {
             const nextNumber = item.number > 1 ? item.number - 1 : 1;
             updateItemNumber(item.id, nextNumber);
@@ -24,6 +26,7 @@ export default function CartItem({ item }) {
         </button>
         {item.number}
         <button
+          data-testid="increment"
           onClick={() => {
             const nextNumber = item.number + 1;
             updateItemNumber(item.id, nextNumber);
@@ -32,7 +35,9 @@ export default function CartItem({ item }) {
           +
         </button>
       </div>
-      <button onClick={() => removeCartItem(item.id)}>Remove</button>
+      <button data-testid="remove" onClick={() => removeCartItem(item.id)}>
+        Remove
+      </button>
     </div>
   );
 }

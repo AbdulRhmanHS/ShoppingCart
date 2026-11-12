@@ -6,7 +6,9 @@ export default function ProductCard({ imageURL, title, price, addToCart }) {
       <img src={imageURL} alt={"palceholder text"} />
       <h3>{title}</h3>
       <span>${price}</span>
-      <button onClick={addToCart}>Add to Cart</button>
+      <button data-testid="add-to-cart-btn" onClick={addToCart}>
+        Add to Cart
+      </button>
     </div>
   );
 }

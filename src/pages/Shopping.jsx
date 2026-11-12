@@ -39,16 +39,20 @@ export default function Shopping() {
     <>
       <h1>Choose anything from our products</h1>
       <h2>Products</h2>
-      <div className={styles.itemGrid}>
-        {products.map((product) => (
-          <ProductCard
-            key={product.id}
-            imageURL={product.image}
-            title={product.title}
-            price={product.price}
-            addToCart={() => addToCart(product)}
-          />
-        ))}
+      <div data-testid="product-cards-container" className={styles.itemGrid}>
+        {products.map(
+          (product, index) =>
+            index <= 20 && (
+              <ProductCard
+                key={product.id}
+                data-testid="product-card"
+                imageURL={product.image}
+                title={product.title}
+                price={product.price}
+                addToCart={() => addToCart(product)}
+              />
+            ),
+        )}
       </div>
     </>
   );
