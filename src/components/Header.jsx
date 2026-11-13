@@ -10,10 +10,14 @@ export default function Header({ cartItems }) {
             <Link to="/">Home</Link>
           </li>
           <li>
-            <Link to="/shop">Shop</Link>
+            <Link to="/shop" data-testid="to-shop">
+              Shop
+            </Link>
           </li>
           <li>
-            <Link to="/cart">Cart</Link>{" "}
+            <Link to="/cart" data-testid="to-cart">
+              Cart
+            </Link>{" "}
             {cartItems.length > 0 && cartItems.length}
           </li>
         </ul>

@@ -5,13 +5,13 @@ export default function CartItem({ item }) {
   const newPrice = Math.round(item.price * item.number * 100) / 100;
 
   return (
-    <div style={{ marginTop: "16px" }}>
+    <div data-testid="cart-item" style={{ marginTop: "16px" }}>
       <img
         src={item.image}
         alt={"palceholder text"}
         style={{ maxHeight: "128px", width: "auto" }}
       />
-      <h3>{item.title}</h3>
+      <h3 data-testid="item-title">{item.title}</h3>
       <span>$</span>
       <p data-testid="new-price">{newPrice}</p>
       <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
@@ -24,7 +24,7 @@ export default function CartItem({ item }) {
         >
           -
         </button>
-        {item.number}
+        <span data-testid="item-number">{item.number}</span>
         <button
           data-testid="increment"
           onClick={() => {
