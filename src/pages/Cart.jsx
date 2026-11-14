@@ -1,5 +1,5 @@
 import { useOutletContext } from "react-router";
-import CartItem from "../components/CartItem";
+import CartItem from "../components/Cards/CartItem";
 
 export default function Cart() {
   const { cartItems } = useOutletContext();

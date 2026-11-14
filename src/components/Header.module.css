@@ -2,9 +2,18 @@ li {
   list-style: none;
 }
 
+a {
+  text-decoration: none;
+  color: initial;
+}
+
 .headerStyle {
+  display: flex;
+  align-items: center;
   padding-inline: 32px;
-  background-color: #e6e6e6ff;
+  background-color: #f8faf9ff;
+  min-height: var(--header-height);
+  border-bottom: 1px #808080a6 solid;
 }
 
 .navStyle {

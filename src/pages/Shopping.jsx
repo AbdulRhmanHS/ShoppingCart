@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
-import ProductCard from "../components/ProductCard";
-import styles from "./Shopping.module.css";
 import { useOutletContext } from "react-router";
+import ProductCard from "../components/Cards/ProductCard";
+import styles from "./Shopping.module.css";
 
 export default function Shopping() {
   const { cartItems, setCartItems } = useOutletContext();

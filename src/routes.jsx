@@ -1,4 +1,4 @@
-import Layout from "./components/Layout.jsx";
+import Layout from "./Layout.jsx";
 import Home from "./pages/Home.jsx";
 import Shopping from "./pages/Shopping.jsx";
 import Cart from "./pages/Cart.jsx";

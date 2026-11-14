@@ -1,0 +1,21 @@
+.mainBtn {
+  border-radius: 1rem;
+  padding-block: 16px;
+  padding-inline: 32px;
+  background-color: gray;
+  border: none;
+  font-size: 1rem;
+  color: white;
+}
+
+.secondaryBtn {
+  composes: mainBtn;
+  background-color: white;
+  border: 1px solid #0000004f;
+  color: black;
+}
+
+.tertiaryBtn {
+  composes: mainBtn;
+  background-color: #ccccccff;
+}

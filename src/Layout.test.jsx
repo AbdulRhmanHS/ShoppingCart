@@ -8,7 +8,7 @@ import { userEvent } from "@testing-library/user-event";
 import { useOutletContext } from "react-router";
 import Shopping from "./pages/Shopping.jsx";
 import Cart from "./pages/Cart.jsx";
-import CartItem from "./components/CartItem.jsx";
+import CartItem from "./components/Cards/CartItem.jsx";
 
 afterEach(() => {
   vi.restoreAllMocks();
