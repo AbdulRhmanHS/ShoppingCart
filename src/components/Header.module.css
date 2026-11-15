@@ -7,10 +7,15 @@ a {
   color: initial;
 }
 
+ul {
+  margin: 0;
+  padding: 0;
+}
+
 .headerStyle {
   display: flex;
   align-items: center;
-  padding-inline: 32px;
+  padding-inline: 2rem;
   background-color: #f8faf9ff;
   min-height: var(--header-height);
   border-bottom: 1px #808080a6 solid;
@@ -24,5 +29,6 @@ a {
 
 .ulStyle {
   display: flex;
-  gap: 32px;
+  justify-content: start;
+  gap: 2rem;
 }
