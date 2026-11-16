@@ -1,5 +1,70 @@
 .card {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  background-color: #e6e6e6ff;
+  border-radius: 1rem;
+  outline: 1px solid #ccccccff;
+}
+
+.imageContainer {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem 1rem 0 0;
+  padding: 1rem;
+}
+
+.imageBg {
+  border-radius: 1rem;
+  background-color: #ccccccff;
+  height: 14rem;
+}
+
+.upperImage {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  left: 50%;
+  top: 50%;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  max-height: 140px;
+}
+
+.category {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.5rem;
+  border-radius: 1rem;
+  padding-inline: 0.5rem;
+  padding-block: 0.125rem;
+  background-color: #999999ff;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.lowerContent {
+  flex-grow: 1;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.productTitle {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+.priceAndButton {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.price {
+  font-weight: bold;
 }

@@ -2,6 +2,7 @@ import styles from "./buttons.module.css";
 
 export default function ButtonMain({
   type = "main",
+  dataTestId,
   text,
   icon,
   fontSize = "0.875rem",
@@ -10,6 +11,7 @@ export default function ButtonMain({
 }) {
   return (
     <button
+      data-testid={dataTestId}
       className={
         type === "main"
           ? styles.mainBtn

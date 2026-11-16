@@ -1,8 +1,52 @@
+.outerContainer {
+  padding-inline: 2rem;
+  padding-block: 4rem;
+}
+
+.innerHeaderContainer,
 .itemGrid {
-  max-width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;
+}
+
+.headerAndSort {
+  display: flex;
+  justify-content: space-between;
+}
+
+.innerHeaderContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.headerText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.headerSelect {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.headerClasses {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.outerContainer:has(.itemGrid) {
+  background-color: #f3f4f3ff;
+}
+
+.itemGrid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
+  gap: 2rem;
 }
 
 img {

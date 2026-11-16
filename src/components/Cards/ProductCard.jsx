@@ -1,14 +1,39 @@
 import styles from "./ProductCard.module.css";
+import Button from "../Buttons/Button.jsx";
 
-export default function ProductCard({ imageURL, title, price, addToCart }) {
+export default function ProductCard({
+  imageURL,
+  title,
+  price,
+  category,
+  addToCart,
+}) {
   return (
     <div className={styles.card}>
-      <img src={imageURL} alt={"palceholder text"} />
-      <h3>{title}</h3>
-      <span>${price}</span>
-      <button data-testid="add-to-cart-btn" onClick={addToCart}>
-        Add to Cart
-      </button>
+      <div className={styles.imageContainer}>
+        <div className={styles.imageBg}>
+          <img
+            src={imageURL}
+            alt={"palceholder text"}
+            className={styles.upperImage}
+          />
+          <p className={styles.category}>{category}</p>
+        </div>
+      </div>
+      <div className={styles.lowerContent}>
+        <h3 className={styles.productTitle}>{title}</h3>
+        <div className={styles.priceAndButton}>
+          <span className={styles.price}>${price}</span>
+          <Button
+            type="main"
+            dataTestId="add-to-cart-btn"
+            text="Add to Cart"
+            fontSize="0.75rem"
+            borderRadius="0.7rem"
+            clickAction={addToCart}
+          />
+        </div>
+      </div>
     </div>
   );
 }
