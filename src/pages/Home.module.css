@@ -1,32 +1,50 @@
 p,
-h1 {
+h1,
+h2 {
   margin: 0;
 }
 
-.heroContainer {
-  padding-inline: 2rem;
+h1 {
+  font-size: 3.75rem;
 }
 
-.hero {
-  max-width: var(--max-width);
-  margin-inline: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 4rem;
+h2 {
+  font-size: 2.25rem;
+}
+
+.heroContainer,
+.showcase,
+.finalCTA {
+  padding-inline: 2rem;
   padding-block: 8rem;
 }
 
-.heroMainText {
-  font-size: 4rem;
+.hero,
+.showcaseInner,
+.finalCTAInner {
+  max-width: var(--max-width);
+  margin-inline: auto;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.heroText {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 56rem;
+}
+
+.heroText p {
+  max-width: 42rem;
 }
 
 .heroSubText {
-  font-size: 1.5rem;
-}
-
-.heroMainText,
-.heroSubText {
-  max-width: 70%;
+  font-size: 1.25rem;
 }
 
 .heroBtns {
@@ -36,13 +54,6 @@ h1 {
 
 .showcase {
   background-color: #f3f4f3ff;
-  padding-inline: 3rem;
-  padding-block: 8rem;
-}
-
-.showcaseInner {
-  max-width: var(--max-width);
-  margin-inline: auto;
 }
 
 .showcaseHeader {
@@ -58,22 +69,39 @@ h1 {
   gap: 2rem;
 }
 
+.finalCTAInner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.CTAText {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.CTAText p {
+  max-width: 42rem;
+}
+
 @media (max-width: 1024px) {
-  .heroMainText {
+  h1 {
     font-size: 3rem;
   }
 
-  .heroSubText {
-    font-size: 1.2rem;
-  }
-
-  .heroMainText,
-  .heroSubText {
-    max-width: 90%;
+  h2 {
+    font-size: 1.875rem;
   }
 
   .cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .finalCTAInner {
+    flex-direction: column;
+    gap: 2rem;
+    align-items: start;
   }
 }
 
@@ -82,22 +110,21 @@ h1 {
     flex-direction: column;
     justify-content: start;
     align-items: start;
-    gap: 1rem;
+    gap: 2rem;
   }
 }
 
 @media (max-width: 640px) {
-  .heroMainText {
-    font-size: 2.5rem;
+  h1 {
+    font-size: 2.25rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
   }
 
   .heroSubText {
-    font-size: 1rem;
-  }
-
-  .heroMainText,
-  .heroSubText {
-    max-width: initial;
+    font-size: 1.125rem;
   }
 
   .heroBtns {

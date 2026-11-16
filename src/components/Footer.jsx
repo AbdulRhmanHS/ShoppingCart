@@ -1,8 +1,12 @@
+import styles from "./Footer.module.css";
+
 export default function Footer() {
   return (
-    <footer>
-      <span>Made by AbdulRhmanHS 2026</span>
-      <a href="https://github.com/AbdulRhmanHS">GitHub</a>
+    <footer className={styles.footerContainer}>
+      <div className={styles.footerInner}>
+        <span>Crafted for practice by AbdulRhmanHS</span>
+        <a href="https://github.com/AbdulRhmanHS">View on GitHub</a>
+      </div>
     </footer>
   );
 }

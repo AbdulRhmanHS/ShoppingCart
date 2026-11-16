@@ -1,0 +1,21 @@
+.footerContainer {
+  padding: 2rem;
+  background-color: #f8faf9ff;
+  border-top: 1px #808080a6 solid;
+  font-size: 0.8rem;
+}
+
+.footerInner {
+  max-width: var(--max-width);
+  margin-inline: auto;
+  display: flex;
+  justify-content: space-between;
+}
+
+@media (max-width: 640px) {
+  .footerInner {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+}

@@ -7,13 +7,13 @@ export default function Home() {
     <>
       <section className={styles.heroContainer}>
         <div className={styles.hero}>
-          <h1 className={styles.heroMainText}>
-            Curated essentials for everyday living.
-          </h1>
-          <p className={styles.heroSubText}>
-            A lightweight practice mock store built with React & React Router.
-            Browse 20 curated mock products fetched via API.
-          </p>
+          <div className={styles.heroText}>
+            <h1>Curated essentials for everyday living.</h1>
+            <p className={styles.heroSubText}>
+              A lightweight practice mock store built with React & React Router.
+              Browse 20 curated mock products fetched via API.
+            </p>
+          </div>
           <div className={styles.heroBtns}>
             <Button type="main" text="Explore Products" />
             <Button type="secondary" text="View Sorce Repo" />
@@ -23,10 +23,9 @@ export default function Home() {
       <section className={styles.showcase}>
         <div className={styles.showcaseInner}>
           <div className={styles.showcaseHeader}>
-            <h1>Essentials Everyday Objects</h1>{" "}
+            <h2>Essentials Everyday Objects</h2>{" "}
             <a href="#">View all 20 products</a>
           </div>
-
           <div className={styles.cards}>
             <HomeCard
               imageURL="mug.jpg"
@@ -53,6 +52,18 @@ export default function Home() {
               description="Spun aluminum shade with swivel base"
             />
           </div>
+        </div>
+      </section>
+      <section className={styles.finalCTA}>
+        <div className={styles.finalCTAInner}>
+          <div className={styles.CTAText}>
+            <h2>Designed for seamless simulated interactions.</h2>
+            <p>
+              Experience frictionless page switching, instant cart mutations,
+              and clean state recovery across page reloads.
+            </p>
+          </div>
+          <Button type="main" text="Enter Collection" />
         </div>
       </section>
     </>

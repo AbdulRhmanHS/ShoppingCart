@@ -4,7 +4,7 @@ export default function ButtonMain({
   type = "main",
   text,
   icon,
-  fontSize = "1rem",
+  fontSize = "0.875rem",
   borderRadius = "1rem",
   clickAction,
 }) {
