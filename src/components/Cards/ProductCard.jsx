@@ -6,6 +6,8 @@ export default function ProductCard({
   title,
   price,
   category,
+  rate,
+  count,
   addToCart,
 }) {
   return (
@@ -21,7 +23,12 @@ export default function ProductCard({
         </div>
       </div>
       <div className={styles.lowerContent}>
-        <h3 className={styles.productTitle}>{title}</h3>
+        <div>
+          <div className={styles.rating}>
+            <span>⭐ {rate}</span> (<span>{count}</span>)
+          </div>
+          <h3 className={styles.productTitle}>{title}</h3>
+        </div>
         <div className={styles.priceAndButton}>
           <span className={styles.price}>${price}</span>
           <Button

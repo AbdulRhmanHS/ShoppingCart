@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useOutletContext } from "react-router";
 import ProductCard from "../components/Cards/ProductCard";
+import Button from "../components/Buttons/Button.jsx";
 import styles from "./Shopping.module.css";
 
 export default function Shopping() {
@@ -52,14 +53,40 @@ export default function Shopping() {
                 <option value="price-htl">Price: High to Low</option>
                 <option value="rating">Rating: Highest First</option>
               </select>
+              <span>⌄</span>
             </div>
           </div>
           <div className={styles.headerClasses}>
-            <span>All</span>
-            <span>Electronics</span>
-            <span>Jewelry</span>
-            <span>Men's Clothing</span>
-            <span>Women's Clothing</span>
+            <Button
+              type="tertiary"
+              text="All"
+              paddingInline="0.875rem"
+              paddingBlock="0.5rem"
+            />
+            <Button
+              type="tertiary"
+              text="Electronics"
+              paddingInline="0.875rem"
+              paddingBlock="0.5rem"
+            />
+            <Button
+              type="tertiary"
+              text="Jewelry"
+              paddingInline="0.875rem"
+              paddingBlock="0.5rem"
+            />
+            <Button
+              type="tertiary"
+              text="Men's Clothing"
+              paddingInline="0.875rem"
+              paddingBlock="0.5rem"
+            />
+            <Button
+              type="tertiary"
+              text="Women's Clothing"
+              paddingInline="0.875rem"
+              paddingBlock="0.5rem"
+            />
           </div>
         </div>
       </section>
@@ -75,6 +102,8 @@ export default function Shopping() {
                   title={product.title}
                   price={product.price}
                   category={product.category}
+                  rate={product.rating.rate}
+                  count={product.rating.count}
                   addToCart={() => addToCart(product)}
                 />
               ),

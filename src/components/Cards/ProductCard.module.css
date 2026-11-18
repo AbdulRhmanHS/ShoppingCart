@@ -7,16 +7,16 @@
 }
 
 .imageContainer {
-  position: relative;
-  overflow: hidden;
   border-radius: 1rem 1rem 0 0;
   padding: 1rem;
 }
 
 .imageBg {
+  position: relative;
+  overflow: hidden;
   border-radius: 1rem;
   background-color: #ccccccff;
-  height: 14rem;
+  min-height: 14rem;
 }
 
 .upperImage {
@@ -27,13 +27,13 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
-  max-height: 140px;
+  max-width: 100px;
 }
 
 .category {
   position: absolute;
-  top: 1.5rem;
-  left: 1.5rem;
+  top: 0.5rem;
+  left: 0.5rem;
   border-radius: 1rem;
   padding-inline: 0.5rem;
   padding-block: 0.125rem;
@@ -45,10 +45,15 @@
 .lowerContent {
   flex-grow: 1;
   padding: 1rem;
+  padding-top: 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 4px;
+}
+
+.lowerContent h3 {
+  margin-block: 0.75rem;
 }
 
 .productTitle {
@@ -59,6 +64,12 @@
   overflow: hidden;
 }
 
+.rating {
+  display: flex;
+  justify-content: end;
+  font-size: 0.8rem;
+}
+
 .priceAndButton {
   display: flex;
   justify-content: space-between;
@@ -67,4 +78,14 @@
 
 .price {
   font-weight: bold;
+}
+
+@media (max-width: 640px) {
+  .imageBg {
+    min-height: 20rem;
+  }
+
+  .upperImage {
+    max-width: 150px;
+  }
 }

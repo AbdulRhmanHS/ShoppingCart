@@ -7,6 +7,8 @@ export default function ButtonMain({
   icon,
   fontSize = "0.875rem",
   borderRadius = "1rem",
+  paddingBlock = "0.75rem",
+  paddingInline = "1.5rem",
   clickAction,
 }) {
   return (
@@ -22,6 +24,8 @@ export default function ButtonMain({
       style={{
         fontSize: fontSize,
         borderRadius: borderRadius,
+        paddingBlock: paddingBlock,
+        paddingInline: paddingInline,
       }}
       onClick={clickAction}
     >

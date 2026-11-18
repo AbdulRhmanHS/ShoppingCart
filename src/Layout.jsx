@@ -23,7 +23,7 @@ export default function Layout() {
   return (
     <>
       <Header cartItems={cartItems} />
-      <main style={{ minHeight: "100dvh" }}>
+      <main style={{ minHeight: "100dvh", marginTop: "var(--header-height)" }}>
         <Outlet
           context={{
             cartItems,

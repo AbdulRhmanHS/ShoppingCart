@@ -14,11 +14,13 @@ export default function Header({ cartItems }) {
               Shop
             </Link>
           </li>
-          <li>
+          <li className={styles.popupParent}>
             <Link to="/cart" data-testid="to-cart">
               Cart
-            </Link>{" "}
-            {cartItems.length > 0 && cartItems.length}
+            </Link>
+            {cartItems.length > 0 && (
+              <div className={styles.popupStyle}>{cartItems.length}</div>
+            )}
           </li>
         </ul>
       </nav>
