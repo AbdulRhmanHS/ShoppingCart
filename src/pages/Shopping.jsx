@@ -23,7 +23,14 @@ export default function Shopping() {
       });
   }, []);
 
-  if (loading) return <p data-testid="loading">Loading...</p>;
+  if (loading)
+    return (
+      <div className={styles.loadingContainer}>
+        <p data-testid="loading" className={styles.loading}>
+          Loading...
+        </p>
+      </div>
+    );
   if (error) return <p data-testid="error">Network error was encounterd</p>;
 
   function addToCart(product) {
@@ -97,7 +104,7 @@ export default function Shopping() {
               index <= 20 && (
                 <ProductCard
                   key={product.id}
-                  data-testid="product-card"
+                  dataTestId="product-card"
                   imageURL={product.image}
                   title={product.title}
                   price={product.price}

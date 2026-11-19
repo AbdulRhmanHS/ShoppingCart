@@ -12,6 +12,11 @@ const exampleObj = {
   image: "https://www.example.com",
   title: "Generic",
   price: 24.23,
+  category: "any",
+  rating: {
+    rate: 4.3,
+    count: 283,
+  },
   number: 1,
 };
 

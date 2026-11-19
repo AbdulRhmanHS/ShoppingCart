@@ -2,6 +2,7 @@ import styles from "./ProductCard.module.css";
 import Button from "../Buttons/Button.jsx";
 
 export default function ProductCard({
+  dataTestId,
   imageURL,
   title,
   price,
@@ -11,7 +12,7 @@ export default function ProductCard({
   addToCart,
 }) {
   return (
-    <div className={styles.card}>
+    <div data-testid={dataTestId} className={styles.card}>
       <div className={styles.imageContainer}>
         <div className={styles.imageBg}>
           <img
