@@ -1,5 +1,7 @@
 import { useOutletContext } from "react-router";
 import CartItem from "../components/Cards/CartItem";
+import Button from "../components/Buttons/Button.jsx";
+import styles from "./Cart.module.css";
 
 export default function Cart() {
   const { cartItems } = useOutletContext();
@@ -9,16 +11,56 @@ export default function Cart() {
     (accumelator, current) => accumelator + current.price * current.number,
     0,
   );
+  const itemSubTotal = sum.toFixed(2);
+  const salesTax = ((itemSubTotal * 8.25) / 100).toFixed(2);
+  const estimatedTotal = (Number(itemSubTotal) + Number(salesTax)).toFixed(2);
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-      <div style={{ fontSize: "24px", fontWeight: "bold" }}>
-        Total Price: $
-        <span data-testid="total-price">{Math.round(sum * 100) / 100}</span>
+    <div className={styles.cartContainer}>
+      <div className={styles.cart}>
+        <h2 className={styles.cartHeader}>Shopping Bag</h2>
+        <div className={styles.cartGrid}>
+          <div className={styles.cartItems}>
+            {cartItems.map((item) => (
+              <CartItem key={item.id} item={item} />
+            ))}
+          </div>
+          <div className={styles.receipt}>
+            <h2 className={styles.receiptHeader}>Order Summary</h2>
+            <div className={styles.receiptEstimate}>
+              <div>
+                <span>Items Subtotal</span>
+                <div>
+                  <span>$</span>
+                  <span data-testid="total-price">{itemSubTotal}</span>
+                </div>
+              </div>
+              <div>
+                <span>Estimated Shipping</span>
+                <span>FREE</span>
+              </div>
+              <div>
+                <span>Estimated Sales Tax (8.25%)</span>
+                <div>
+                  <span>$</span>
+                  <span>{salesTax}</span>
+                </div>
+              </div>
+            </div>
+            <div className={styles.receiptTotal}>
+              <div>
+                <p>Estimated Total</p>
+                <p>Including all taxes & duties</p>
+              </div>
+              <span>${estimatedTotal}</span>
+            </div>
+            <div className={styles.receiptBtns}>
+              <Button type="main" text="Proceed to Checkout" />
+              <button>Continue Shopping</button>
+            </div>
+          </div>
+        </div>
       </div>
-      {cartItems.map((item) => (
-        <CartItem key={item.id} item={item} />
-      ))}
     </div>
   );
 }

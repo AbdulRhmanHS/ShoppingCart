@@ -1,0 +1,111 @@
+.cartContainer {
+  padding-inline: 2rem;
+  padding-block: 4rem;
+}
+
+.cart {
+  max-width: var(--max-width);
+  margin-inline: auto;
+}
+
+.cartHeader {
+  border-bottom: 1px solid #80808080;
+  padding-bottom: 2rem;
+  margin-bottom: 2rem;
+}
+
+.cartGrid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  column-gap: 4rem;
+}
+
+.cartItems {
+  grid-column: 1;
+}
+
+.receipt {
+  grid-column: 2;
+  background-color: #aea9a94d;
+  height: min-content;
+  padding: 2rem;
+  border-radius: 1rem;
+  outline: 1px solid #80808080;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.receipt > *:not(:last-child):not(.receiptHeader) {
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #80808080;
+}
+
+.receipt > *:not(:last-child) {
+  border-bottom: 1px solid #80808080;
+}
+
+.receiptHeader {
+  font-size: 1.5rem;
+  margin: 0;
+  padding-bottom: 1rem;
+}
+
+.receiptEstimate {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.receiptEstimate > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.9rem;
+}
+
+.receiptEstimate > div > *:first-child {
+  color: #808080ff;
+}
+
+.receiptTotal {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.receiptTotal > div > p:first-child {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.receiptTotal > div > p:last-child {
+  font-size: 0.75rem;
+  color: #808080ed;
+}
+
+.receiptTotal > span {
+  font-weight: bold;
+  font-size: 1.5rem;
+}
+
+.receiptBtns {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.receiptBtns button:last-child {
+  background: none;
+  border: none;
+}
+
+@media (max-width: 1024px) {
+  .cartGrid {
+    grid-template-columns: 1fr;
+  }
+  .receipt {
+    grid-column: 1;
+  }
+}
