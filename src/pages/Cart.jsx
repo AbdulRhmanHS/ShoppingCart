@@ -1,16 +1,21 @@
-import { useOutletContext } from "react-router";
+import { useNavigate, useOutletContext } from "react-router";
 import CartItem from "../components/Cards/CartItem";
 import Button from "../components/Buttons/Button.jsx";
 import styles from "./Cart.module.css";
+import { ArrowLeft, LockKeyhole } from "lucide-react";
 
 export default function Cart() {
   const { cartItems } = useOutletContext();
+  const navigate = useNavigate();
+
   if (cartItems.length === 0)
     return <h1 data-testid="empty-state">Your cart is empty</h1>;
+
   const sum = cartItems.reduce(
     (accumelator, current) => accumelator + current.price * current.number,
     0,
   );
+
   const itemSubTotal = sum.toFixed(2);
   const salesTax = ((itemSubTotal * 8.25) / 100).toFixed(2);
   const estimatedTotal = (Number(itemSubTotal) + Number(salesTax)).toFixed(2);
@@ -18,7 +23,10 @@ export default function Cart() {
   return (
     <div className={styles.cartContainer}>
       <div className={styles.cart}>
-        <h2 className={styles.cartHeader}>Shopping Bag</h2>
+        <div className={styles.cartHeader}>
+          <h2>Shopping Bag </h2>
+          <span>({cartItems.length > 0 && cartItems.length} items)</span>
+        </div>
         <div className={styles.cartGrid}>
           <div className={styles.cartItems}>
             {cartItems.map((item) => (
@@ -55,8 +63,19 @@ export default function Cart() {
               <span>${estimatedTotal}</span>
             </div>
             <div className={styles.receiptBtns}>
-              <Button type="main" text="Proceed to Checkout" />
-              <button>Continue Shopping</button>
+              <Button
+                type="main"
+                text="Proceed to Checkout"
+                icon={LockKeyhole}
+              />
+              <button
+                onClick={() => {
+                  navigate("/shop");
+                }}
+              >
+                <ArrowLeft size={18} />
+                <span>Continue Shopping</span>
+              </button>
             </div>
           </div>
         </div>

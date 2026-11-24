@@ -1,4 +1,8 @@
 .mainBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
   border-radius: 1rem;
   padding-block: 0.75rem;
   padding-inline: 1.5rem;
@@ -6,6 +10,13 @@
   border: none;
   font-size: 0.875rem;
   color: white;
+  opacity: 0.9;
+  transition: opacity 150ms ease-in;
+  cursor: pointer;
+}
+
+.mainBtn:hover {
+  opacity: 1;
 }
 
 .secondaryBtn {
@@ -13,9 +24,16 @@
   background-color: white;
   border: 1px solid #0000004f;
   color: black;
+  opacity: 1;
+  transition: background-color 150ms ease-in;
+}
+
+.secondaryBtn:hover {
+  background-color: #e6e6e6ff;
 }
 
 .tertiaryBtn {
   composes: mainBtn;
-  background-color: #ccccccff;
+  background-color: #b3b3b3ff;
+  opacity: 0.8;
 }

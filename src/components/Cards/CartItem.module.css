@@ -66,17 +66,24 @@
   align-items: center;
   justify-content: center;
   gap: 1rem;
-  background-color: #ccccccff;
-  padding-inline: 0.5rem;
-  padding-block: 0.25rem;
+  padding: 0.3rem;
+  background-color: #e6e6e6ff;
   border-radius: 1rem;
+  outline: 1px solid #99999999;
 }
 
 .numberChange > button {
-  background: none;
+  background-color: #e6e6e6ff;
   border: none;
-  font-size: 1.2rem;
+  font-size: 1.1rem;
+  padding-inline: 0.3rem;
+  border-radius: 1rem;
   cursor: pointer;
+  transition: background-color 100ms ease-in;
+}
+
+.numberChange > button:hover {
+  background-color: #ccccccff;
 }
 
 .price {
@@ -97,6 +104,21 @@
   color: gray;
   font-size: 0.75rem;
   white-space: nowrap;
+}
+
+.deleteBtn {
+  background: none;
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: gray;
+  cursor: pointer;
+  transition: color 150ms ease-in;
+}
+
+.deleteBtn:hover {
+  color: #ff4d4dff;
 }
 
 @media (max-width: 640px) {

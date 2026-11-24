@@ -21,11 +21,12 @@ ul {
   align-items: center;
   background-color: #f8faf9ff;
   min-height: var(--header-height);
-  border-bottom: 1px #808080a6 solid;
+  border-bottom: 1px #8080804d solid;
 }
 
 .navStyle {
   width: 100%;
+  height: var(--header-height);
   display: flex;
   justify-content: center;
 }
@@ -36,16 +37,41 @@ ul {
   gap: 2rem;
 }
 
+.ulStyle > li {
+  display: flex;
+  align-items: center;
+  transition: transform 100ms;
+}
+
+.ulStyle > li::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  width: 24px;
+  height: 2px;
+  background-color: black;
+  opacity: 0;
+}
+
+.selected {
+  transform: translateY(-4px);
+}
+
+.selected::after {
+  opacity: 1 !important;
+  transition: opacity 300ms ease-in;
+}
+
 .popupParent {
   position: relative;
 }
 
 .popupStyle {
   position: absolute;
-  left: 2rem;
-  top: 1rem;
-  padding-block: 6px;
-  padding-inline: 10px;
+  left: 1rem;
+  top: 2rem;
+  padding-block: 4px;
+  padding-inline: 8px;
   border-radius: 50%;
   background-color: lightgray;
 }

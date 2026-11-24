@@ -1,8 +1,12 @@
+import { Link, useNavigate } from "react-router";
+import { ArrowRight, MoveUpRight, SquareTerminal } from "lucide-react";
 import Button from "../components/Buttons/Button.jsx";
 import HomeCard from "../components/Cards/HomeCard.jsx";
 import styles from "./Home.module.css";
 
 export default function Home() {
+  const navigate = useNavigate();
+
   return (
     <>
       <section className={styles.heroContainer}>
@@ -15,8 +19,24 @@ export default function Home() {
             </p>
           </div>
           <div className={styles.heroBtns}>
-            <Button type="main" text="Explore Products" />
-            <Button type="secondary" text="View Sorce Repo" />
+            <Button
+              type="main"
+              text="Explore Products"
+              icon={ArrowRight}
+              iconPlacement="end"
+              clickAction={() => {
+                navigate("/shop");
+              }}
+            />
+            <Button
+              type="secondary"
+              text="View Sorce Repo"
+              icon={SquareTerminal}
+              clickAction={() => {
+                window.location.href =
+                  "https://github.com/AbdulRhmanHS/ShoppingCart";
+              }}
+            />
           </div>
         </div>
       </section>
@@ -24,7 +44,10 @@ export default function Home() {
         <div className={styles.showcaseInner}>
           <div className={styles.showcaseHeader}>
             <h2>Essentials Everyday Objects</h2>{" "}
-            <a href="#">View all 20 products</a>
+            <Link to="/shop">
+              <span>View all 20 products</span>
+              <MoveUpRight size={18} />
+            </Link>
           </div>
           <div className={styles.cards}>
             <HomeCard
@@ -63,7 +86,13 @@ export default function Home() {
               and clean state recovery across page reloads.
             </p>
           </div>
-          <Button type="main" text="Enter Collection" />
+          <Button
+            type="main"
+            text="Enter Collection"
+            clickAction={() => {
+              navigate("/shop");
+            }}
+          />
         </div>
       </section>
     </>

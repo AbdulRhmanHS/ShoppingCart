@@ -5,7 +5,7 @@ import {
   waitForElementToBeRemoved,
 } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { useOutletContext } from "react-router";
+import { useNavigate, useOutletContext } from "react-router";
 import Shopping from "./pages/Shopping.jsx";
 import Cart from "./pages/Cart.jsx";
 import CartItem from "./components/Cards/CartItem.jsx";
@@ -32,6 +32,7 @@ vi.mock("react-router", async (importOriginal) => {
   return {
     ...actual,
     useOutletContext: vi.fn(),
+    useNavigate: vi.fn(),
   };
 });
 
@@ -94,22 +95,18 @@ describe("Layout", () => {
       expect(mockSetCartItems).toHaveBeenCalledTimes(1);
     });
 
-    it("should not call the setCartItems when the item is already added to cartItems", async () => {
-      const mockSetCartItems = vi.fn();
+    it("should swap the add to cart button with an in cart button", async () => {
       vi.spyOn(window, "fetch").mockResolvedValue(
         new Response(JSON.stringify([exampleObj])),
       );
       vi.mocked(useOutletContext).mockReturnValue({
         cartItems: [exampleObj],
-        setCartItems: mockSetCartItems,
       });
-      const user = userEvent.setup();
 
       render(<Shopping />);
-      const btn = await screen.findByTestId("add-to-cart-btn");
-      await user.click(btn);
+      const btn = await screen.findByTestId("in-cart-btn");
 
-      expect(mockSetCartItems).toHaveBeenCalledTimes(0);
+      expect(btn).toBeInTheDocument();
     });
   });
 

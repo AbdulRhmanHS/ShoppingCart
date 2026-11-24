@@ -1,22 +1,35 @@
+import { House, ShoppingBag, ShoppingCart } from "lucide-react";
+import { Link, useLocation } from "react-router";
+import { useState } from "react";
 import styles from "./Header.module.css";
-import { Link } from "react-router";
 
 export default function Header({ cartItems }) {
+  const { pathname } = useLocation();
+  const [selected, setSelected] = useState(pathname);
+
+  if (pathname !== selected) {
+    setSelected(pathname);
+  }
+
   return (
     <header className={styles.headerStyle}>
       <nav className={styles.navStyle}>
         <ul className={styles.ulStyle}>
-          <li>
-            <Link to="/">Home</Link>
-          </li>
-          <li>
-            <Link to="/shop" data-testid="to-shop">
-              Shop
+          <li className={selected === "/" && styles.selected}>
+            <Link to="/">
+              <House />
             </Link>
           </li>
-          <li className={styles.popupParent}>
+          <li className={selected === "/shop" && styles.selected}>
+            <Link to="/shop" data-testid="to-shop">
+              <ShoppingCart />
+            </Link>
+          </li>
+          <li
+            className={`${styles.popupParent} ${selected === "/cart" ? styles.selected : ""}`}
+          >
             <Link to="/cart" data-testid="to-cart">
-              Cart
+              <ShoppingBag />
             </Link>
             {cartItems.length > 0 && (
               <div className={styles.popupStyle}>{cartItems.length}</div>

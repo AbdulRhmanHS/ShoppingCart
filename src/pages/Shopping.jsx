@@ -105,6 +105,7 @@ export default function Shopping() {
                 <ProductCard
                   key={product.id}
                   dataTestId="product-card"
+                  productId={product.id}
                   imageURL={product.image}
                   title={product.title}
                   price={product.price}

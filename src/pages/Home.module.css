@@ -19,6 +19,11 @@ h2 {
   padding-block: 8rem;
 }
 
+.heroContainer,
+.showcase {
+  border-bottom: 1px solid #8080804d;
+}
+
 .hero,
 .showcaseInner,
 .finalCTAInner {
@@ -61,6 +66,12 @@ h2 {
   justify-content: space-between;
   align-items: end;
   margin-bottom: 3rem;
+}
+
+.showcaseHeader a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .cards {

@@ -1,5 +1,6 @@
 import { useOutletContext } from "react-router";
 import styles from "./CartItem.module.css";
+import { Minus, Plus, Trash } from "lucide-react";
 
 export default function CartItem({ item }) {
   const { updateItemNumber, removeCartItem } = useOutletContext();
@@ -30,7 +31,7 @@ export default function CartItem({ item }) {
               updateItemNumber(item.id, nextNumber);
             }}
           >
-            –
+            <Minus size={14} />
           </button>
           <span data-testid="item-number">{item.number}</span>
           <button
@@ -40,7 +41,7 @@ export default function CartItem({ item }) {
               updateItemNumber(item.id, nextNumber);
             }}
           >
-            +
+            <Plus size={14} />
           </button>
         </div>
       </div>
@@ -56,8 +57,13 @@ export default function CartItem({ item }) {
             <div>{item.price} each</div>
           </div>
         </div>
-        <button data-testid="remove" onClick={() => removeCartItem(item.id)}>
-          Remove
+        <button
+          data-testid="remove"
+          className={styles.deleteBtn}
+          onClick={() => removeCartItem(item.id)}
+        >
+          <Trash size={18} />
+          <span>Remove</span>
         </button>
       </div>
     </div>

@@ -4,11 +4,14 @@ export default function ButtonMain({
   type = "main",
   dataTestId,
   text,
-  icon,
+  icon: IconComponent,
+  iconPlacement = "start",
+  iconSize = 18,
   fontSize = "0.875rem",
   borderRadius = "1rem",
   paddingBlock = "0.75rem",
   paddingInline = "1.5rem",
+  pointerEvents = "auto",
   clickAction,
 }) {
   return (
@@ -26,10 +29,12 @@ export default function ButtonMain({
         borderRadius: borderRadius,
         paddingBlock: paddingBlock,
         paddingInline: paddingInline,
+        flexDirection: iconPlacement === "end" ? "row-reverse" : "row",
+        pointerEvents: pointerEvents,
       }}
       onClick={clickAction}
     >
-      {icon && <icon />}
+      {IconComponent && <IconComponent size={iconSize} />}
       <span>{text}</span>
     </button>
   );
