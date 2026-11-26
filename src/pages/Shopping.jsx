@@ -11,6 +11,7 @@ export default function Shopping() {
   const [products, setProducts] = useState([]);
   const [displayedProducts, setDisplayedProducts] = useState([]);
   const [selectedCat, setSelectedCat] = useState("all");
+  const [sortOption, setSortOption] = useState("featured");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -30,6 +31,15 @@ export default function Shopping() {
 
   if (loading) return <Loading />;
   if (error) return <NetworkError />;
+
+  const [compare, order] = sortOption.split("-");
+
+  const sortedProducts = [...displayedProducts].sort((a, b) => {
+    if (a[compare]?.rate || b[compare]?.rate)
+      return b[compare].rate - a[compare].rate;
+    if (order === "lowToHigh") return a[compare] - b[compare];
+    if (order === "highToLow") return b[compare] - a[compare];
+  });
 
   function addToCart(product) {
     if (
@@ -122,11 +132,18 @@ export default function Shopping() {
 
             <div className={styles.sortSelect}>
               <label for="sort-select">SORT BY</label>
-              <select name="sort" id="sort-select">
+              <select
+                name="sort"
+                id="sort-select"
+                value={sortOption}
+                onChange={(e) => {
+                  setSortOption(e.target.value);
+                }}
+              >
                 <option value="featured">Featured Collection</option>
-                <option value="price-lth">Price: Low to High</option>
-                <option value="price-htl">Price: High to Low</option>
-                <option value="rating">Rating: Highest First</option>
+                <option value="price-lowToHigh">Price: Low to High</option>
+                <option value="price-highToLow">Price: High to Low</option>
+                <option value="rating-highToLow">Rating: Highest First</option>
               </select>
               <span>⌄</span>
             </div>
@@ -136,7 +153,7 @@ export default function Shopping() {
             data-testid="product-cards-container"
             className={styles.itemGrid}
           >
-            {displayedProducts.map(
+            {sortedProducts.map(
               (product, index) =>
                 index <= 20 && (
                   <ProductCard
