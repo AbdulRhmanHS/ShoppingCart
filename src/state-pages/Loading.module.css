@@ -1,0 +1,103 @@
+.outerContainer {
+  padding-inline: 2rem;
+  padding-block: 4rem;
+  background-color: #f3f4f3ff;
+}
+
+.innerContainer {
+  max-width: var(--max-width);
+  margin-inline: auto;
+}
+
+.organize {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+}
+
+.itemClasses div,
+.sortSelect div {
+  border-radius: 1rem;
+  padding-block: 17.5px;
+  padding-inline: 2.5rem;
+  background-color: #ccccccff;
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.itemClasses div:nth-child(1) {
+  padding-inline: 22.09165px;
+}
+
+.itemClasses div:nth-child(2) {
+  padding-inline: 49.35835px;
+}
+
+.itemClasses div:nth-child(3) {
+  padding-inline: 37.43335px;
+}
+
+.itemClasses div:nth-child(4) {
+  padding-inline: 62.85px;
+}
+
+.itemClasses div:nth-child(5) {
+  padding-inline: 73.6415px;
+}
+.sortSelect div {
+  padding-inline: 95.2415px;
+}
+
+.sortSelect {
+  display: flex;
+}
+
+.itemClasses {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  overflow-x: scroll;
+  gap: 1rem;
+}
+
+.itemGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+@media (max-width: 1024px) {
+  .itemGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .organize {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .sortSelect div {
+    margin-left: 81.9333px;
+  }
+}
+
+@media (max-width: 768px) {
+  .itemGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sortSelect span {
+    top: 6px;
+  }
+}
+
+@media (max-width: 640px) {
+  .itemGrid {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+}

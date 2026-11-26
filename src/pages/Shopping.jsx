@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { useOutletContext } from "react-router";
 import ProductCard from "../components/Cards/ProductCard";
 import Button from "../components/Buttons/Button.jsx";
+import Loading from "../state-pages/Loading.jsx";
+import NetworkError from "../state-pages/NetworkError.jsx";
 import styles from "./Shopping.module.css";
 
 export default function Shopping() {
@@ -23,15 +25,8 @@ export default function Shopping() {
       });
   }, []);
 
-  if (loading)
-    return (
-      <div className={styles.loadingContainer}>
-        <p data-testid="loading" className={styles.loading}>
-          Loading...
-        </p>
-      </div>
-    );
-  if (error) return <p data-testid="error">Network error was encounterd</p>;
+  if (loading) return <Loading />;
+  if (error) return <NetworkError />;
 
   function addToCart(product) {
     if (
@@ -46,13 +41,42 @@ export default function Shopping() {
   return (
     <>
       <section className={styles.outerContainer}>
-        <div className={styles.innerHeaderContainer}>
-          <div className={styles.headerAndSort}>
-            <div className={styles.headerText}>
-              <h2>Catalog</h2>
-              <p>Showing all 20 fetched mock products</p>
+        <div className={styles.innerContainer}>
+          <div className={styles.organize}>
+            <div className={styles.itemClasses}>
+              <Button
+                type="tertiary"
+                text="All"
+                paddingInline="0.875rem"
+                paddingBlock="0.5rem"
+              />
+              <Button
+                type="tertiary"
+                text="Electronics"
+                paddingInline="0.875rem"
+                paddingBlock="0.5rem"
+              />
+              <Button
+                type="tertiary"
+                text="Jewelry"
+                paddingInline="0.875rem"
+                paddingBlock="0.5rem"
+              />
+              <Button
+                type="tertiary"
+                text="Men's Clothing"
+                paddingInline="0.875rem"
+                paddingBlock="0.5rem"
+              />
+              <Button
+                type="tertiary"
+                text="Women's Clothing"
+                paddingInline="0.875rem"
+                paddingBlock="0.5rem"
+              />
             </div>
-            <div className={styles.headerSelect}>
+
+            <div className={styles.sortSelect}>
               <label for="sort-select">SORT BY</label>
               <select name="sort" id="sort-select">
                 <option value="featured">Featured Collection</option>
@@ -63,59 +87,29 @@ export default function Shopping() {
               <span>⌄</span>
             </div>
           </div>
-          <div className={styles.headerClasses}>
-            <Button
-              type="tertiary"
-              text="All"
-              paddingInline="0.875rem"
-              paddingBlock="0.5rem"
-            />
-            <Button
-              type="tertiary"
-              text="Electronics"
-              paddingInline="0.875rem"
-              paddingBlock="0.5rem"
-            />
-            <Button
-              type="tertiary"
-              text="Jewelry"
-              paddingInline="0.875rem"
-              paddingBlock="0.5rem"
-            />
-            <Button
-              type="tertiary"
-              text="Men's Clothing"
-              paddingInline="0.875rem"
-              paddingBlock="0.5rem"
-            />
-            <Button
-              type="tertiary"
-              text="Women's Clothing"
-              paddingInline="0.875rem"
-              paddingBlock="0.5rem"
-            />
+
+          <div
+            data-testid="product-cards-container"
+            className={styles.itemGrid}
+          >
+            {products.map(
+              (product, index) =>
+                index <= 20 && (
+                  <ProductCard
+                    key={product.id}
+                    dataTestId="product-card"
+                    productId={product.id}
+                    imageURL={product.image}
+                    title={product.title}
+                    price={product.price}
+                    category={product.category}
+                    rate={product.rating.rate}
+                    count={product.rating.count}
+                    addToCart={() => addToCart(product)}
+                  />
+                ),
+            )}
           </div>
-        </div>
-      </section>
-      <section className={styles.outerContainer}>
-        <div data-testid="product-cards-container" className={styles.itemGrid}>
-          {products.map(
-            (product, index) =>
-              index <= 20 && (
-                <ProductCard
-                  key={product.id}
-                  dataTestId="product-card"
-                  productId={product.id}
-                  imageURL={product.image}
-                  title={product.title}
-                  price={product.price}
-                  category={product.category}
-                  rate={product.rating.rate}
-                  count={product.rating.count}
-                  addToCart={() => addToCart(product)}
-                />
-              ),
-          )}
         </div>
       </section>
     </>

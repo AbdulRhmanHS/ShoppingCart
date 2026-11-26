@@ -1,0 +1,40 @@
+.outerContainer {
+  height: calc(100dvh - var(--header-height) - 80px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-inline: 2rem;
+}
+
+.innerContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  max-width: 35rem;
+}
+
+.iconOuter {
+  background-color: #e6e6e6ff;
+  padding: 0.3rem;
+  border-radius: 50%;
+}
+
+.iconInner {
+  background-color: #ccccccff;
+  padding: 1.8rem;
+  border-radius: 50%;
+  border: 2px dashed gray;
+}
+
+.text {
+  text-align: center;
+}
+
+.text h2 {
+  margin-bottom: 0.8rem;
+}
+
+.text p {
+  line-height: 1.625;
+}

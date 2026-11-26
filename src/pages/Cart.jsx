@@ -1,15 +1,15 @@
 import { useNavigate, useOutletContext } from "react-router";
+import { ArrowLeft, LockKeyhole } from "lucide-react";
 import CartItem from "../components/Cards/CartItem";
 import Button from "../components/Buttons/Button.jsx";
+import EmptyCart from "../state-pages/EmptyCart.jsx";
 import styles from "./Cart.module.css";
-import { ArrowLeft, LockKeyhole } from "lucide-react";
 
 export default function Cart() {
   const { cartItems } = useOutletContext();
   const navigate = useNavigate();
 
-  if (cartItems.length === 0)
-    return <h1 data-testid="empty-state">Your cart is empty</h1>;
+  if (cartItems.length === 0) return <EmptyCart />;
 
   const sum = cartItems.reduce(
     (accumelator, current) => accumelator + current.price * current.number,

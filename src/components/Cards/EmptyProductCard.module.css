@@ -1,0 +1,125 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  background-color: #e6e6e666;
+  border-radius: 1rem;
+  outline: 1px solid #cccccc66;
+}
+
+.imageContainer {
+  border-radius: 1rem 1rem 0 0;
+  padding: 1rem;
+}
+
+.imageBg,
+.productTitle,
+.rating span,
+.price,
+.addBtn {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  background-color: #cccccc66;
+}
+
+.imageBg::before,
+.productTitle::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  background-color: #eaeaeaff;
+  padding: 4rem;
+  height: 100%;
+  filter: blur(2rem);
+  animation: shimmer 2s infinite linear;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-150%);
+  }
+  100% {
+    transform: translateX(450%);
+  }
+}
+
+.imageBg {
+  position: relative;
+  overflow: hidden;
+  min-height: 14rem;
+}
+
+.upperImage {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  left: 50%;
+  top: 50%;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  max-width: 100px;
+}
+
+.category {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  border-radius: 1rem;
+  padding-inline: 3rem;
+  padding-block: 0.5rem;
+  background-color: #99999966;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.lowerContent {
+  flex-grow: 1;
+  padding: 1rem;
+  padding-top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.productTitle {
+  margin-block: 0.75rem;
+  padding-block: 1rem;
+  padding-inline: 5rem;
+}
+
+.rating {
+  display: flex;
+  justify-content: end;
+}
+
+.rating span {
+  padding-block: 0.5rem;
+  padding-inline: 2rem;
+}
+
+.priceAndButton {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.price {
+  padding-block: 0.8rem;
+  padding-inline: 2rem;
+}
+
+.addBtn {
+  padding-block: 1.2rem;
+  padding-inline: 4rem;
+}
+
+@media (max-width: 640px) {
+  .imageBg {
+    min-height: 20rem;
+  }
+
+  .upperImage {
+    max-width: 150px;
+  }
+}

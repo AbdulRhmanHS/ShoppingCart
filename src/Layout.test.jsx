@@ -5,7 +5,7 @@ import {
   waitForElementToBeRemoved,
 } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { useNavigate, useOutletContext } from "react-router";
+import { useOutletContext } from "react-router";
 import Shopping from "./pages/Shopping.jsx";
 import Cart from "./pages/Cart.jsx";
 import CartItem from "./components/Cards/CartItem.jsx";
