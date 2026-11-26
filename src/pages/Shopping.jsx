@@ -9,6 +9,8 @@ import styles from "./Shopping.module.css";
 export default function Shopping() {
   const { cartItems, setCartItems } = useOutletContext();
   const [products, setProducts] = useState([]);
+  const [displayedProducts, setDisplayedProducts] = useState([]);
+  const [selectedCat, setSelectedCat] = useState("all");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -17,6 +19,7 @@ export default function Shopping() {
       .then((res) => res.json())
       .then((json) => {
         setProducts(json);
+        setDisplayedProducts(json);
         setLoading(false);
       })
       .catch((error) => {
@@ -38,6 +41,27 @@ export default function Shopping() {
     setCartItems((prev) => [...prev, { ...product, number: 1 }]);
   }
 
+  function productFilter(category) {
+    if (category === "all") {
+      // setProducts(allProducts);
+      return products;
+    }
+
+    return products.filter((item) => item.category === category);
+  }
+
+  function setProductFilter(category) {
+    if (category === "all") {
+      setDisplayedProducts(products);
+      return;
+    }
+
+    setDisplayedProducts(products);
+    setDisplayedProducts((prevProds) =>
+      prevProds.filter((prod) => prod.category === category),
+    );
+  }
+
   return (
     <>
       <section className={styles.outerContainer}>
@@ -45,34 +69,54 @@ export default function Shopping() {
           <div className={styles.organize}>
             <div className={styles.itemClasses}>
               <Button
-                type="tertiary"
-                text="All"
+                type={selectedCat === "all" ? "main" : "tertiary"}
+                text={`All (${productFilter("all").length})`}
                 paddingInline="0.875rem"
                 paddingBlock="0.5rem"
+                clickAction={() => {
+                  setProductFilter("all");
+                  setSelectedCat("all");
+                }}
               />
               <Button
-                type="tertiary"
-                text="Electronics"
+                type={selectedCat === "electronics" ? "main" : "tertiary"}
+                text={`Electronics ${productFilter("electronics").length}`}
                 paddingInline="0.875rem"
                 paddingBlock="0.5rem"
+                clickAction={() => {
+                  setProductFilter("electronics");
+                  setSelectedCat("electronics");
+                }}
               />
               <Button
-                type="tertiary"
-                text="Jewelry"
+                type={selectedCat === "jewelery" ? "main" : "tertiary"}
+                text={`Jewelery ${productFilter("jewelery").length}`}
                 paddingInline="0.875rem"
                 paddingBlock="0.5rem"
+                clickAction={() => {
+                  setProductFilter("jewelery");
+                  setSelectedCat("jewelery");
+                }}
               />
               <Button
-                type="tertiary"
-                text="Men's Clothing"
+                type={selectedCat === "men's clothing" ? "main" : "tertiary"}
+                text={`Men's Clothing ${productFilter("men's clothing").length}`}
                 paddingInline="0.875rem"
                 paddingBlock="0.5rem"
+                clickAction={() => {
+                  setProductFilter("men's clothing");
+                  setSelectedCat("men's clothing");
+                }}
               />
               <Button
-                type="tertiary"
-                text="Women's Clothing"
+                type={selectedCat === "women's clothing" ? "main" : "tertiary"}
+                text={`Women's Clothing ${productFilter("women's clothing").length}`}
                 paddingInline="0.875rem"
                 paddingBlock="0.5rem"
+                clickAction={() => {
+                  setProductFilter("women's clothing");
+                  setSelectedCat("women's clothing");
+                }}
               />
             </div>
 
@@ -92,7 +136,7 @@ export default function Shopping() {
             data-testid="product-cards-container"
             className={styles.itemGrid}
           >
-            {products.map(
+            {displayedProducts.map(
               (product, index) =>
                 index <= 20 && (
                   <ProductCard

@@ -15,12 +15,12 @@ export default function Header({ cartItems }) {
     <header className={styles.headerStyle}>
       <nav className={styles.navStyle}>
         <ul className={styles.ulStyle}>
-          <li className={selected === "/" && styles.selected}>
+          <li className={selected === "/" ? styles.selected : undefined}>
             <Link to="/">
               <House />
             </Link>
           </li>
-          <li className={selected === "/shop" && styles.selected}>
+          <li className={selected === "/shop" ? styles.selected : undefined}>
             <Link to="/shop" data-testid="to-shop">
               <ShoppingCart />
             </Link>

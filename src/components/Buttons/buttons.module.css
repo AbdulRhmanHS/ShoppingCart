@@ -13,6 +13,7 @@
   opacity: 0.9;
   transition: opacity 150ms ease-in;
   cursor: pointer;
+  transition: background-color 150ms ease-in;
 }
 
 .mainBtn:hover {
@@ -34,6 +35,6 @@
 
 .tertiaryBtn {
   composes: mainBtn;
-  background-color: #b3b3b3ff;
+  background-color: #ccccccff;
   opacity: 0.8;
 }

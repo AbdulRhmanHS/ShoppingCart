@@ -1,6 +1,6 @@
 import styles from "./ProductCard.module.css";
 import Button from "../Buttons/Button.jsx";
-import { Check, Plus } from "lucide-react";
+import { Check, Plus, Star } from "lucide-react";
 import { useOutletContext } from "react-router";
 
 export default function ProductCard({
@@ -31,7 +31,9 @@ export default function ProductCard({
       <div className={styles.lowerContent}>
         <div>
           <div className={styles.rating}>
-            <span>⭐ {rate}</span> (<span>{count}</span>)
+            <Star size={12} />
+            <span>{rate}</span>
+            <span>({count})</span>
           </div>
           <h3 className={styles.productTitle}>{title}</h3>
         </div>
