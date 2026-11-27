@@ -9,8 +9,10 @@ export default function EmptyCart() {
   return (
     <div className={styles.outerContainer} data-testid="empty-state">
       <div className={styles.innerContainer}>
-        <div className={styles.icon}>
-          <ShoppingBasket size={40} />
+        <div className={styles.iconOuter}>
+          <div className={styles.iconInner}>
+            <ShoppingBasket size={46} />
+          </div>
         </div>
         <div className={styles.text}>
           <h2>Your cart is empty</h2>

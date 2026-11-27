@@ -15,16 +15,19 @@
 }
 
 .iconOuter {
-  background-color: #e6e6e6ff;
+  background-color: rgb(var(--tertiary-clr) / 0.1);
   padding: 0.3rem;
   border-radius: 50%;
 }
 
 .iconInner {
-  background-color: #ccccccff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgb(var(--bg-surface-container) / 1);
   padding: 1.8rem;
   border-radius: 50%;
-  border: 2px dashed gray;
+  border: 2px dashed #705c3033;
 }
 
 .text {

@@ -1,7 +1,7 @@
 .footerContainer {
   padding: 2rem;
-  background-color: #f8faf9ff;
-  border-top: 1px solid #8080804d;
+  background-color: rgb(var(--bg-surface) / 1);
+  border-top: 1px solid rgb(var(--border-outline-variant) / 0.6);
   font-size: 0.8rem;
 }
 

@@ -1,21 +1,22 @@
 .card {
   display: flex;
   flex-direction: column;
-  background-color: #e6e6e6ff;
-  border-radius: 1rem;
-  outline: 1px solid #ccccccff;
+  background-color: rgb(var(--bg-surface-container-lowest) / 1);
+  border-radius: var(--border-radius);
+  outline: 1px solid rgb(var(--border-outline-variant) / 1);
+  color: rgb(var(--text-on-surface) / 1);
 }
 
 .imageContainer {
-  border-radius: 1rem 1rem 0 0;
+  border-radius: var(--border-radius) var(--border-radius) 0 0;
   padding: 1rem;
 }
 
 .imageBg {
   position: relative;
   overflow: hidden;
-  border-radius: 1rem;
-  background-color: #ccccccff;
+  border-radius: var(--border-radius);
+  background-color: rgb(var(--bg-surface-container) / 1);
   min-height: 14rem;
 }
 
@@ -34,10 +35,10 @@
   position: absolute;
   top: 0.5rem;
   left: 0.5rem;
-  border-radius: 1rem;
+  border-radius: var(--border-radius);
   padding-inline: 0.5rem;
   padding-block: 0.125rem;
-  background-color: #999999ff;
+  background-color: rgb(var(--tertiary-clr) / 0.15);
   font-size: 11px;
   text-transform: uppercase;
 }
@@ -70,6 +71,11 @@
   justify-content: end;
   gap: 4px;
   font-size: 0.9rem;
+  color: rgb(var(--tertiary-clr) / 1);
+}
+
+.rating span:first-of-type {
+  font-weight: bold;
 }
 
 .priceAndButton {
@@ -79,6 +85,8 @@
 }
 
 .price {
+  font-family: "Literata", serif;
+  font-size: 1.2rem;
   font-weight: bold;
 }
 

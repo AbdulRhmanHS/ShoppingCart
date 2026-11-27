@@ -1,7 +1,7 @@
 .outerContainer {
   padding-inline: 2rem;
   padding-block: 4rem;
-  background-color: #f3f4f3ff;
+  background-color: rgb(var(--bg-surface) / 1);
 }
 
 .innerContainer {
@@ -16,40 +16,73 @@
 }
 
 .sortSelect {
-  position: relative;
   display: flex;
   align-items: center;
   gap: 0.75rem;
 }
 
-.sortSelect select {
+.selectContainer {
+  position: relative;
+}
+
+.selectContainer select {
   -webkit-appearance: none;
   appearance: none;
   border: none;
-  border-radius: 1rem;
+  border-radius: var(--border-radius);
   padding-block: 0.6rem;
   padding-left: 1rem;
   padding-right: 3rem;
-  outline: 1px solid gray;
+  background-color: rgb(var(--bg-surface-container) / 1);
+  color: rgb(var(--text-on-surface) / 1);
+  outline: 1px solid rgb(var(--tertiary-clr) / 1);
+  line-height: 1.6;
 }
 
-.sortSelect span {
+.selectContainer svg {
   position: absolute;
-  left: 246px;
-  top: 6px;
+  right: 10px;
+  top: 30%;
   user-select: none;
+  pointer-events: none;
 }
 
 .itemClasses {
   display: flex;
   align-items: center;
-  overflow: hidden;
-  overflow-x: scroll;
+  overflow-x: auto;
   gap: 1rem;
+  padding-bottom: 8px;
+}
+
+.itemClasses::-webkit-scrollbar {
+  height: 8px;
+  background-color: transparent;
+}
+
+.itemClasses::-webkit-scrollbar-thumb {
+  background-color: rgb(var(--tertiary-clr) / 0.2); /* Visible handle */
+  border-radius: var(--border-radius);
 }
 
 .itemClasses button {
+  border: 1px solid rgb(var(--border-outline-variant) / 1);
+  border-radius: calc(var(--border-radius) * 2);
+  padding-inline: 0.875rem;
+  padding-block: 0.5rem;
   white-space: nowrap;
+  color: rgb(var(--text-on-surface) / 1);
+  background-color: rgb(var(--bg-surface-container) / 1);
+  transition: background-color 150ms ease-in;
+}
+
+.itemClasses button:hover {
+  background-color: rgb(var(--tertiary-clr) / 0.1);
+}
+
+.selectedClass {
+  color: rgb(var(--bg-surface-container-lowest) / 1) !important;
+  background-color: rgb(var(--primary-clr) / 1) !important;
 }
 
 .itemGrid {
@@ -72,10 +105,6 @@
 @media (max-width: 768px) {
   .itemGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .sortSelect span {
-    top: 6px;
   }
 }
 

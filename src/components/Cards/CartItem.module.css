@@ -16,7 +16,7 @@
 }
 
 .cartItemContainer:not(:last-child) {
-  border-bottom: 1px solid #80808080;
+  border-bottom: 1px solid rgb(var(--border-outline-variant) / 0.6);
 }
 
 .cartItemContainer > div:last-child {
@@ -24,13 +24,13 @@
 }
 
 .imageContainer {
-  background-color: #e6e6e6ff;
+  background-color: rgb(var(--tertiary-clr) / 0.15);
   padding: 1rem;
-  border-radius: 1rem;
+  border-radius: var(--border-radius);
   display: flex;
   justify-content: center;
   align-items: center;
-  outline: 1px solid #80808080;
+  outline: 1px solid rgb(var(--border-outline-variant) / 0.6);
   aspect-ratio: 2/4;
   min-width: 54px;
 }
@@ -50,11 +50,11 @@
 
 .category {
   text-transform: uppercase;
-  background-color: #e6e6e6ff;
+  background-color: rgb(var(--tertiary-clr) / 0.15);
   font-size: 0.7rem;
-  padding-block: 0.5rem;
+  padding-block: 0.3rem;
   padding-inline: 0.7rem;
-  border-radius: 1rem;
+  border-radius: var(--border-radius);
 }
 
 .itemName {
@@ -67,30 +67,30 @@
   justify-content: center;
   gap: 1rem;
   padding: 0.3rem;
-  background-color: #e6e6e6ff;
-  border-radius: 1rem;
-  outline: 1px solid #99999999;
+  background-color: rgb(var(--bg-surface-container-lowest) / 1);
+  border-radius: var(--border-radius);
+  outline: 1px solid rgb(var(--border-outline-variant) / 0.6);
 }
 
 .numberChange > button {
-  background-color: #e6e6e6ff;
+  background: none;
   border: none;
   font-size: 1.1rem;
   padding-inline: 0.3rem;
-  border-radius: 1rem;
+  border-radius: var(--border-radius);
   cursor: pointer;
   transition: background-color 100ms ease-in;
 }
 
 .numberChange > button:hover {
-  background-color: #ccccccff;
+  background-color: rgb(var(--tertiary-clr) / 0.1);
 }
 
 .price {
+  font-family: Literata, serif;
   display: flex;
   flex-direction: column;
   align-items: end;
-  gap: 4px;
 }
 
 .totalPrice {
@@ -102,7 +102,7 @@
 .singlePrice {
   display: flex;
   color: gray;
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   white-space: nowrap;
 }
 

@@ -1,13 +1,13 @@
 .card {
   display: flex;
   flex-direction: column;
-  background-color: #e6e6e666;
-  border-radius: 1rem;
-  outline: 1px solid #cccccc66;
+  background-color: rgb(var(--bg-container-lowest) / 1);
+  border-radius: var(--border-radius);
+  outline: 1px solid rgb(var(--border-outline-variant) / 0.6);
 }
 
 .imageContainer {
-  border-radius: 1rem 1rem 0 0;
+  border-radius: var(--border-radius) var(--border-radius) 0 0;
   padding: 1rem;
 }
 
@@ -18,8 +18,8 @@
 .addBtn {
   position: relative;
   overflow: hidden;
-  border-radius: 1rem;
-  background-color: #cccccc66;
+  border-radius: var(--border-radius);
+  background-color: rgb(var(--tertiary-clr) / 0.1);
 }
 
 .imageBg::before,
@@ -27,10 +27,11 @@
   content: "";
   position: absolute;
   left: 0;
-  background-color: #eaeaeaff;
+  background-color: white;
   padding: 4rem;
   height: 100%;
   filter: blur(2rem);
+  opacity: 0.4;
   animation: shimmer 2s infinite linear;
 }
 
@@ -64,10 +65,10 @@
   position: absolute;
   top: 0.5rem;
   left: 0.5rem;
-  border-radius: 1rem;
+  border-radius: var(--border-radius);
   padding-inline: 3rem;
   padding-block: 0.5rem;
-  background-color: #99999966;
+  background-color: rgb(var(--tertiary-clr) / 0.1);
   font-size: 11px;
   text-transform: uppercase;
 }

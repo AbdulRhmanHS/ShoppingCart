@@ -3,17 +3,19 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: 1rem;
+  border-radius: var(--border-radius);
   padding-block: 0.75rem;
   padding-inline: 1.5rem;
-  background-color: gray;
+  background-color: rgb(var(--primary-clr) / 1);
   border: none;
   font-size: 0.875rem;
   color: white;
   opacity: 0.9;
   transition: opacity 150ms ease-in;
   cursor: pointer;
-  transition: background-color 150ms ease-in;
+  transition:
+    background-color 150ms ease-in,
+    opacity 150ms ease-in;
 }
 
 .mainBtn:hover {
@@ -22,19 +24,19 @@
 
 .secondaryBtn {
   composes: mainBtn;
-  background-color: white;
-  border: 1px solid #0000004f;
-  color: black;
+  background-color: rgb(var(--bg-surface-container-lowest) / 1);
+  border: 1px solid rgb(var(--border-outline-variant) / 1);
+  color: rgb(var(--primary-clr) / 1);
   opacity: 1;
-  transition: background-color 150ms ease-in;
 }
 
 .secondaryBtn:hover {
-  background-color: #e6e6e6ff;
+  background-color: rgb(var(--bg-surface-container) / 1);
 }
 
 .tertiaryBtn {
   composes: mainBtn;
-  background-color: #ccccccff;
+  background-color: rgb(var(--bg-surface-container) / 1);
+  color: rgb(var(--text-on-surface) / 1);
   opacity: 0.8;
 }

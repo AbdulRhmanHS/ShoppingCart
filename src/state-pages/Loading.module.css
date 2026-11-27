@@ -1,7 +1,6 @@
 .outerContainer {
   padding-inline: 2rem;
   padding-block: 4rem;
-  background-color: #f3f4f3ff;
 }
 
 .innerContainer {
@@ -20,7 +19,7 @@
   border-radius: 1rem;
   padding-block: 17.5px;
   padding-inline: 2.5rem;
-  background-color: #ccccccff;
+  background-color: rgb(var(--tertiary-clr) / 0.2);
   animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
@@ -61,7 +60,6 @@
   display: flex;
   align-items: center;
   overflow: hidden;
-  overflow-x: scroll;
   gap: 1rem;
 }
 

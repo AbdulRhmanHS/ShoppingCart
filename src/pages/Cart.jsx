@@ -38,7 +38,7 @@ export default function Cart() {
             <div className={styles.receiptEstimate}>
               <div>
                 <span>Items Subtotal</span>
-                <div>
+                <div className={styles.price}>
                   <span>$</span>
                   <span data-testid="total-price">{itemSubTotal}</span>
                 </div>

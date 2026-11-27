@@ -21,7 +21,7 @@ h2 {
 
 .heroContainer,
 .showcase {
-  border-bottom: 1px solid #8080804d;
+  border-bottom: 1px solid rgb(var(--border-outline-variant) / 0.4);
 }
 
 .hero,
@@ -58,7 +58,7 @@ h2 {
 }
 
 .showcase {
-  background-color: #f3f4f3ff;
+  background-color: rgb(var(--bg-surface-container) / 1);
 }
 
 .showcaseHeader {

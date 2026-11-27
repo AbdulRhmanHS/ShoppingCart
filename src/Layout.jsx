@@ -27,6 +27,7 @@ export default function Layout() {
         style={{
           minHeight: "calc(100dvh - var(--header-height) - 80px)", // 80px for Footer height
           marginTop: "var(--header-height)",
+          backgroundColor: "rgb(var(--bg-surface) / 1)",
         }}
       >
         <Outlet

@@ -31,7 +31,7 @@ export default function ProductCard({
       <div className={styles.lowerContent}>
         <div>
           <div className={styles.rating}>
-            <Star size={12} />
+            <Star fill="#705c30ff" size={12} />
             <span>{rate}</span>
             <span>({count})</span>
           </div>

@@ -1,15 +1,15 @@
 .card {
   display: flex;
   flex-direction: column;
-  background-color: #e6e6e6ff;
-  border-radius: 1rem;
-  outline: 1px solid #ccccccff;
+  background-color: rgb(var(--bg-surface-container-lowest) / 1);
+  border-radius: var(--border-radius);
+  outline: 1px solid rgb(var(--border-outline-variant) / 0.5);
 }
 
 .imageContainer {
   aspect-ratio: 4/5;
   overflow: hidden;
-  border-radius: 1rem 1rem 0 0;
+  border-radius: var(--border-radius) var(--border-radius) 0 0;
 }
 
 .upperImage {
@@ -39,7 +39,8 @@
 }
 
 .price {
-  color: green;
+  color: rgb(var(--primary-clr) / 1);
+  font-weight: bold;
 }
 
 .description {

@@ -1,10 +1,10 @@
 import { useState, useEffect } from "react";
 import { useOutletContext } from "react-router";
 import ProductCard from "../components/Cards/ProductCard";
-import Button from "../components/Buttons/Button.jsx";
 import Loading from "../state-pages/Loading.jsx";
 import NetworkError from "../state-pages/NetworkError.jsx";
 import styles from "./Shopping.module.css";
+import { ChevronDown } from "lucide-react";
 
 export default function Shopping() {
   const { cartItems, setCartItems } = useOutletContext();
@@ -78,74 +78,89 @@ export default function Shopping() {
         <div className={styles.innerContainer}>
           <div className={styles.organize}>
             <div className={styles.itemClasses}>
-              <Button
-                type={selectedCat === "all" ? "main" : "tertiary"}
-                text={`All (${productFilter("all").length})`}
-                paddingInline="0.875rem"
-                paddingBlock="0.5rem"
-                clickAction={() => {
+              <button
+                className={
+                  selectedCat === "all" ? styles.selectedClass : undefined
+                }
+                onClick={() => {
                   setProductFilter("all");
                   setSelectedCat("all");
                 }}
-              />
-              <Button
-                type={selectedCat === "electronics" ? "main" : "tertiary"}
-                text={`Electronics ${productFilter("electronics").length}`}
-                paddingInline="0.875rem"
-                paddingBlock="0.5rem"
-                clickAction={() => {
+              >
+                {`All (${productFilter("all").length})`}
+              </button>
+              <button
+                className={
+                  selectedCat === "electronics"
+                    ? styles.selectedClass
+                    : undefined
+                }
+                onClick={() => {
                   setProductFilter("electronics");
                   setSelectedCat("electronics");
                 }}
-              />
-              <Button
-                type={selectedCat === "jewelery" ? "main" : "tertiary"}
-                text={`Jewelery ${productFilter("jewelery").length}`}
-                paddingInline="0.875rem"
-                paddingBlock="0.5rem"
-                clickAction={() => {
+              >
+                {`Electronics ${productFilter("electronics").length}`}
+              </button>
+              <button
+                className={
+                  selectedCat === "jewelery" ? styles.selectedClass : undefined
+                }
+                onClick={() => {
                   setProductFilter("jewelery");
                   setSelectedCat("jewelery");
                 }}
-              />
-              <Button
-                type={selectedCat === "men's clothing" ? "main" : "tertiary"}
-                text={`Men's Clothing ${productFilter("men's clothing").length}`}
-                paddingInline="0.875rem"
-                paddingBlock="0.5rem"
-                clickAction={() => {
+              >
+                {`Jewelery ${productFilter("jewelery").length}`}
+              </button>
+              <button
+                className={
+                  selectedCat === "men's clothing"
+                    ? styles.selectedClass
+                    : undefined
+                }
+                onClick={() => {
                   setProductFilter("men's clothing");
                   setSelectedCat("men's clothing");
                 }}
-              />
-              <Button
-                type={selectedCat === "women's clothing" ? "main" : "tertiary"}
-                text={`Women's Clothing ${productFilter("women's clothing").length}`}
-                paddingInline="0.875rem"
-                paddingBlock="0.5rem"
-                clickAction={() => {
+              >
+                {`Men's Clothing ${productFilter("men's clothing").length}`}
+              </button>
+              <button
+                className={
+                  selectedCat === "women's clothing"
+                    ? styles.selectedClass
+                    : undefined
+                }
+                onClick={() => {
                   setProductFilter("women's clothing");
                   setSelectedCat("women's clothing");
                 }}
-              />
+              >
+                {`Women's Clothing ${productFilter("women's clothing").length}`}
+              </button>
             </div>
 
             <div className={styles.sortSelect}>
-              <label for="sort-select">SORT BY</label>
-              <select
-                name="sort"
-                id="sort-select"
-                value={sortOption}
-                onChange={(e) => {
-                  setSortOption(e.target.value);
-                }}
-              >
-                <option value="featured">Featured Collection</option>
-                <option value="price-lowToHigh">Price: Low to High</option>
-                <option value="price-highToLow">Price: High to Low</option>
-                <option value="rating-highToLow">Rating: Highest First</option>
-              </select>
-              <span>⌄</span>
+              <label htmlFor="sort-select">SORT BY</label>
+              <div className={styles.selectContainer}>
+                <select
+                  name="sort"
+                  id="sort-select"
+                  value={sortOption}
+                  onChange={(e) => {
+                    setSortOption(e.target.value);
+                  }}
+                >
+                  <option value="featured">Featured Collection</option>
+                  <option value="price-lowToHigh">Price: Low to High</option>
+                  <option value="price-highToLow">Price: High to Low</option>
+                  <option value="rating-highToLow">
+                    Rating: Highest First
+                  </option>
+                </select>
+                <ChevronDown size={18} />
+              </div>
             </div>
           </div>
 
