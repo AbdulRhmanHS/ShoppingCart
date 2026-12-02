@@ -25,20 +25,25 @@ export default function ProductCard({
             alt={"palceholder text"}
             className={styles.upperImage}
           />
-          <p className={styles.category}>{category}</p>
+          <p data-testid="category" className={styles.category}>
+            {category}
+          </p>
         </div>
       </div>
       <div className={styles.lowerContent}>
         <div>
           <div className={styles.rating}>
             <Star fill="#705c30ff" size={12} />
-            <span>{rate}</span>
+            <span data-testid="rate">{rate}</span>
             <span>({count})</span>
           </div>
           <h3 className={styles.productTitle}>{title}</h3>
         </div>
         <div className={styles.priceAndButton}>
-          <span className={styles.price}>${price}</span>
+          <span className={styles.price}>
+            <span>$</span>
+            <span data-testid="price">{price}</span>
+          </span>
           {cartItems.some((item) => item.id === productId) ? (
             <Button
               type="tertiary"

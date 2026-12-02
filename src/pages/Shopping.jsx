@@ -80,8 +80,10 @@ export default function Shopping() {
             >
               {`All (${productFilter("all").length})`}
             </button>
-            {categories.map((cat) => (
+            {categories.map((cat, index) => (
               <button
+                key={index}
+                data-testid="cat-btn"
                 className={
                   selectedCat === cat ? styles.selectedClass : undefined
                 }
@@ -89,7 +91,12 @@ export default function Shopping() {
                   setSelectedCat(cat);
                 }}
               >
-                {`${cat.charAt(0).toUpperCase() + cat.slice(1)} ${productFilter(cat).length}`}
+                <spn data-testid="cat-btn-name">
+                  {cat.charAt(0).toUpperCase() + cat.slice(1)}
+                </spn>{" "}
+                <span data-testid="cat-btn-num">
+                  {productFilter(cat).length}
+                </span>
               </button>
             ))}
           </div>
@@ -100,6 +107,7 @@ export default function Shopping() {
               <select
                 name="sort"
                 id="sort-select"
+                data-testid="sort-select"
                 value={sortOption}
                 onChange={(e) => {
                   setSortOption(e.target.value);

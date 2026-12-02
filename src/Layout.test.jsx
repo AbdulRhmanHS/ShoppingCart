@@ -3,6 +3,7 @@ import {
   render,
   screen,
   waitForElementToBeRemoved,
+  within,
 } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { useOutletContext } from "react-router";
@@ -26,6 +27,51 @@ const exampleObj = {
   },
   number: 1,
 };
+
+const testObjects = [
+  {
+    ...exampleObj,
+    category: "catD",
+    price: 12.12,
+    rating: { rate: 2.5, count: 283 },
+  },
+  {
+    ...exampleObj,
+    category: "catA",
+    price: 26.99,
+    rating: { rate: 4.2, count: 283 },
+  },
+  {
+    ...exampleObj,
+    category: "catA",
+    price: 109.9,
+    rating: { rate: 3.1, count: 283 },
+  },
+  {
+    ...exampleObj,
+    category: "catA",
+    price: 43.33,
+    rating: { rate: 1.8, count: 283 },
+  },
+  {
+    ...exampleObj,
+    category: "catC",
+    price: 291.2,
+    rating: { rate: 4.8, count: 283 },
+  },
+  {
+    ...exampleObj,
+    category: "catB",
+    price: 58.34,
+    rating: { rate: 2.8, count: 283 },
+  },
+  {
+    ...exampleObj,
+    category: "catB",
+    price: 11.11,
+    rating: { rate: 4.1, count: 283 },
+  },
+];
 
 vi.mock("react-router", async (importOriginal) => {
   const actual = await importOriginal();
@@ -107,6 +153,110 @@ describe("Layout", () => {
       const btn = await screen.findByTestId("in-cart-btn");
 
       expect(btn).toBeInTheDocument();
+    });
+
+    it("should display all the categories of the product list", async () => {
+      vi.spyOn(window, "fetch").mockResolvedValue(
+        new Response(JSON.stringify(testObjects)),
+      );
+      vi.mocked(useOutletContext).mockReturnValue({
+        cartItems: testObjects,
+      });
+
+      render(<Shopping />);
+      const catBtns = await screen.findAllByTestId("cat-btn");
+
+      catBtns.forEach((catBtn) => expect(catBtn).toBeInTheDocument());
+    });
+
+    it("should display the number of items for each category button", async () => {
+      vi.spyOn(window, "fetch").mockResolvedValue(
+        new Response(JSON.stringify(testObjects)),
+      );
+      vi.mocked(useOutletContext).mockReturnValue({
+        cartItems: testObjects,
+      });
+
+      render(<Shopping />);
+      const catBtnNumbers = await screen.findAllByTestId("cat-btn-num");
+
+      catBtnNumbers.forEach((number) => {
+        expect(number).toBeInTheDocument();
+      });
+    });
+
+    it("should show the products of a category the same as the clicked category button", async () => {
+      vi.spyOn(window, "fetch").mockResolvedValue(
+        new Response(JSON.stringify(testObjects)),
+      );
+      vi.mocked(useOutletContext).mockReturnValue({
+        cartItems: testObjects,
+      });
+      const user = userEvent.setup();
+
+      render(<Shopping />);
+      const catBtns = await screen.findAllByTestId("cat-btn");
+
+      for (const catBtn of catBtns) {
+        await user.click(catBtn);
+        const btnName = within(catBtn).getByTestId("cat-btn-name");
+        const productCatList = screen.getAllByTestId("category");
+
+        const isValid = productCatList.every(
+          (item) =>
+            item.textContent.toLowerCase() ===
+            btnName.textContent.toLowerCase(),
+        );
+
+        expect(isValid).toBeTruthy();
+      }
+    });
+
+    it("should reorder the list based on the sort option", async () => {
+      vi.spyOn(window, "fetch").mockResolvedValue(
+        new Response(JSON.stringify(testObjects)),
+      );
+      vi.mocked(useOutletContext).mockReturnValue({
+        cartItems: testObjects,
+      });
+      const user = userEvent.setup();
+
+      render(<Shopping />);
+      const select = await screen.findByTestId("sort-select");
+
+      await user.selectOptions(select, "price-lowToHigh");
+      const isValid1 = screen.getAllByTestId("price").every((_, index, arr) => {
+        if (index !== arr.length - 1) {
+          return (
+            Number(arr[index].textContent) < Number(arr[index + 1].textContent)
+          );
+        }
+        return true;
+      });
+      expect(isValid1).toBeTruthy();
+
+      await user.selectOptions(select, "price-highToLow");
+      const isValid2 = screen.getAllByTestId("price").every((_, index, arr) => {
+        if (index !== arr.length - 1) {
+          return (
+            Number(arr[index].textContent) > Number(arr[index + 1].textContent)
+          );
+        }
+        return true;
+      });
+      expect(isValid2).toBeTruthy();
+
+      await user.selectOptions(select, "rating-highToLow");
+      const isValid3 = screen.getAllByTestId("rate").every((_, index, arr) => {
+        if (index !== arr.length - 1) {
+          return (
+            Number(arr[index].textContent) > Number(arr[index + 1].textContent)
+          );
+        }
+        return true;
+      });
+
+      expect(isValid3).toBeTruthy();
     });
   });
 
