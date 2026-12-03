@@ -12,6 +12,7 @@ export default function ButtonMain({
   paddingBlock = "0.75rem",
   paddingInline = "1.5rem",
   pointerEvents = "auto",
+  isTabable = true,
   clickAction,
 }) {
   return (
@@ -33,6 +34,7 @@ export default function ButtonMain({
         pointerEvents: pointerEvents,
       }}
       onClick={clickAction}
+      tabIndex={isTabable ? "0" : "-1"}
     >
       {IconComponent && <IconComponent size={iconSize} />}
       <span>{text}</span>

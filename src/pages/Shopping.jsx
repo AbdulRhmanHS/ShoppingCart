@@ -74,6 +74,7 @@ export default function Shopping() {
               className={
                 selectedCat === "all" ? styles.selectedClass : undefined
               }
+              aria-label="Show all categories"
               onClick={() => {
                 setSelectedCat("all");
               }}
@@ -83,6 +84,7 @@ export default function Shopping() {
             {categories.map((cat, index) => (
               <button
                 key={index}
+                aria-label={`filter ${cat}`}
                 data-testid="cat-btn"
                 className={
                   selectedCat === cat ? styles.selectedClass : undefined

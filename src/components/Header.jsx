@@ -16,7 +16,7 @@ export default function Header({ cartItems }) {
       <nav className={styles.navStyle}>
         <ul className={styles.ulStyle}>
           <li className={selected === "/" ? styles.selected : undefined}>
-            <Link to="/">
+            <Link to="/" aria-label="Home page">
               <House />
             </Link>
           </li>

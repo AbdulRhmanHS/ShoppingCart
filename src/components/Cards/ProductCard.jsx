@@ -20,11 +20,7 @@ export default function ProductCard({
     <div data-testid={dataTestId} className={styles.card}>
       <div className={styles.imageContainer}>
         <div className={styles.imageBg}>
-          <img
-            src={imageURL}
-            alt={"palceholder text"}
-            className={styles.upperImage}
-          />
+          <img src={imageURL} alt={title} className={styles.upperImage} />
           <p data-testid="category" className={styles.category}>
             {category}
           </p>
@@ -55,6 +51,7 @@ export default function ProductCard({
               borderRadius="0.7rem"
               paddingInline="1rem"
               pointerEvents="none"
+              isTabable={false}
             />
           ) : (
             <Button

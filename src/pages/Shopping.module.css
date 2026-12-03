@@ -52,7 +52,8 @@
   align-items: center;
   overflow-x: auto;
   gap: 1rem;
-  padding-bottom: 8px;
+  padding-block: 0.5rem;
+  padding-inline: 0.1rem;
 }
 
 .itemClasses::-webkit-scrollbar {

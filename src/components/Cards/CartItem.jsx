@@ -9,11 +9,7 @@ export default function CartItem({ item }) {
   return (
     <div data-testid="cart-item" className={styles.cartItemContainer}>
       <div className={styles.imageContainer}>
-        <img
-          src={item.image}
-          alt={"palceholder text"}
-          className={styles.image}
-        />
+        <img src={item.image} alt={item.title} className={styles.image} />
       </div>
 
       <div className={styles.itemDescription}>
@@ -26,6 +22,7 @@ export default function CartItem({ item }) {
         <div className={styles.numberChange}>
           <button
             data-testid="decrement"
+            aria-label="decrease number"
             onClick={() => {
               const nextNumber = item.number > 1 ? item.number - 1 : 1;
               updateItemNumber(item.id, nextNumber);
@@ -36,6 +33,7 @@ export default function CartItem({ item }) {
           <span data-testid="item-number">{item.number}</span>
           <button
             data-testid="increment"
+            aria-label="increase number"
             onClick={() => {
               const nextNumber = item.number + 1;
               updateItemNumber(item.id, nextNumber);

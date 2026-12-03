@@ -1,6 +1,6 @@
 :root {
   /* RGB values */
-  --primary-clr: 74 124 89;
+  --primary-clr: 71 118 85;
   --secondary-clr: 107 99 88;
   --tertiary-clr: 112 92 48;
   --quaternary-clr: 196 166 106;
@@ -16,6 +16,10 @@
   --soft-shadows: 0 4px 20px rgba(46, 50, 48, 0.06);
   --border-radius: 12px;
   --card-padding: 12px;
+}
+
+*:focus-visible {
+  outline: 2px solid rgb(var(--tertiary-clr) / 1);
 }
 
 body,

@@ -101,7 +101,7 @@
 
 .singlePrice {
   display: flex;
-  color: gray;
+  color: #6e6e6e;
   font-size: 0.8rem;
   white-space: nowrap;
 }
@@ -112,13 +112,13 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  color: gray;
+  color: #6e6e6e;
   cursor: pointer;
   transition: color 150ms ease-in;
 }
 
 .deleteBtn:hover {
-  color: #ff4d4dff;
+  color: #db0000ff;
 }
 
 @media (max-width: 640px) {

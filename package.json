@@ -8,7 +8,8 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test": "vitest"
+    "test": "vitest",
+    "deploy": "git push origin --delete gh-pages && npm run build && git add dist -f && git commit -m \"${npm_config_msg:-Deployment commit}\" && git subtree push --prefix dist origin gh-pages --force && git reset HEAD~1 && rm -rf dist"
   },
   "dependencies": {
     "lucide-react": "^1.77.0",
